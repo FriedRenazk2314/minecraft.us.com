@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>herobrine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+html,body{
+  height:100%;
+  background:#080808;
+  color:#e8e4de;
+  font-family:'Space Mono',monospace;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+main{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:1.4rem;
+  opacity:0;
+  animation:appear 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s forwards;
+}
+
+.label{
+  font-size:10px;
+  letter-spacing:0.32em;
+  text-transform:uppercase;
+  color:rgba(232,228,222,0.28);
+}
+
+.email{
+  font-size:clamp(13px,2.2vw,18px);
+  font-weight:700;
+  letter-spacing:0.01em;
+  color:#e8e4de;
+  text-decoration:none;
+  position:relative;
+}
+
+.email::after{
+  content:'';
+  position:absolute;
+  left:0;bottom:-3px;right:0;
+  height:1px;
+  background:#e8e4de;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+
+.email:hover::after{transform:scaleX(1);}
+
+.copy{
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:rgba(232,228,222,0.3);
+  background:none;
+  border:none;
+  cursor:pointer;
+  padding:0;
+  transition:color 0.2s;
+}
+
+.copy:hover{color:#e8e4de;}
+
+.toast{
+  position:fixed;
+  bottom:2rem;left:50%;
+  transform:translateX(-50%) translateY(6px);
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:rgba(232,228,222,0.5);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.3s,transform 0.3s;
+}
+
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<main>
+  <span class="label">Offers &amp; Inquiries</span>
+  <a class="email" href="mailto:herobrine@minecraft.us.com">herobrine@minecraft.us.com</a>
+  <button class="copy" onclick="copy()">copy address</button>
+</main>
+
+<div class="toast" id="t">copied</div>
+
+<script>
+function copy(){
+  navigator.clipboard.writeText('herobrine@minecraft.us.com').then(()=>{
+    const t=document.getElementById('t');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),1800);
+  });
+}
+</script>
+</body>
+</html>
